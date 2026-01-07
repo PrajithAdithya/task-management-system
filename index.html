@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Management Board</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <header>
+        <h1>Task Management Board</h1>
+        <input type="text" id="search" placeholder="Search tasks..." />
+    </header>
+
+    <form id="taskForm">
+        <input type="text" id="title" placeholder="Task title" required />
+        <select id="priority">
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+        </select>
+        <input type="date" id="dueDate" required />
+        <button>Add Task</button>
+    </form>
+
+    <div class="board">
+        <div class="column" data-status="todo">
+            <h2>Todo</h2>
+            <div class="task-list"></div>
+        </div>
+
+        <div class="column" data-status="progress">
+            <h2>In Progress</h2>
+            <div class="task-list"></div>
+        </div>
+
+        <div class="column" data-status="done">
+            <h2>Done</h2>
+            <div class="task-list"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

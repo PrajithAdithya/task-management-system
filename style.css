@@ -1,0 +1,99 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #6366f1, #22d3ee, #f472b6);
+  background-size: 300% 300%;
+  animation: gradientMove 12s ease infinite;
+  padding: 20px;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  margin-bottom: 15px;
+}
+
+header input {
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+}
+
+form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+form input, form select, form button {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+}
+
+form button {
+  background: #0f172a;
+  color: white;
+  cursor: pointer;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.column {
+  background: rgba(255,255,255,0.85);
+  padding: 15px;
+  border-radius: 14px;
+  min-height: 300px;
+}
+
+.column h2 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.task {
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  cursor: grab;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.task.high { border-left: 6px solid #ef4444; }
+.task.medium { border-left: 6px solid #f59e0b; }
+.task.low { border-left: 6px solid #10b981; }
+
+.task small {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: #475569;
+}
+
+.task.dragging {
+  opacity: 0.4;
+}
